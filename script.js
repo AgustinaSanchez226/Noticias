@@ -1,12 +1,39 @@
 // 1️⃣ Función que trae las noticias de la API por categoría
 const traerNoticias = async (categoria = "general") => {
   const apiKey = "d7ed621838da49d28706dc44ea4e2e63";
-  const url = `https://newsapi.org/v2/top-headlines?country=us&category=${categoria}&apiKey=${apiKey}`;
 
+  // Intentar primero con la API route de Vercel (proxy)
   try {
+    const apiUrl = "/api/news";
+    const url = `${apiUrl}?country=us&category=${categoria}`;
+
     const respuesta = await fetch(url);
 
-    // Verificar si la respuesta es exitosa
+    // Si funciona, usar esta respuesta
+    if (respuesta.ok) {
+      const datos = await respuesta.json();
+
+      if (datos.status === "error") {
+        throw new Error(datos.message || "Error de la API");
+      }
+
+      return datos.articles || [];
+    }
+  } catch (error) {
+    console.log(
+      "API route no disponible, intentando con proxy público...",
+      error
+    );
+  }
+
+  // Fallback: usar proxy público para evitar CORS
+  try {
+    const proxyUrl = "https://api.allorigins.win/raw?url=";
+    const newsApiUrl = `https://newsapi.org/v2/top-headlines?country=us&category=${categoria}&apiKey=${apiKey}`;
+    const url = `${proxyUrl}${encodeURIComponent(newsApiUrl)}`;
+
+    const respuesta = await fetch(url);
+
     if (!respuesta.ok) {
       throw new Error(`Error HTTP: ${respuesta.status}`);
     }

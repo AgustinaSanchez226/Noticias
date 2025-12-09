@@ -149,7 +149,7 @@ body {
 }
 
 .category-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #1431ae 100%);
+  background: linear-gradient(135deg, #667eea 0%, #0b30e6 100%);
   color: white;
   border-color: transparent;
   box-shadow: var(--shadow-lg);
@@ -297,7 +297,7 @@ body {
 }
 
 .carousel-btn:hover {
-  background: white;
+  background: rgb(247, 247, 247);
   transform: translateY(-50%) scale(1.1);
   box-shadow: var(--shadow-xl);
 }
