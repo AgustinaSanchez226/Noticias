@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Últimas noticias del mundo en tiempo real"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Noticias - Últimas Noticias del Mundo</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1 class="header-title">
+          <span class="icon">📰</span>
+          Últimas Noticias
+        </h1>
+        <p class="header-subtitle">
+          Mantente informado con las noticias más importantes
+        </p>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        <!-- Selector de categorías -->
+        <div class="categories-section">
+          <h2 class="categories-title">Selecciona una categoría</h2>
+          <div class="categories-container" id="categoriesContainer">
+            <button class="category-btn active" data-category="general">
+              <span class="category-icon">📰</span>
+              <span>General</span>
+            </button>
+            <button class="category-btn" data-category="technology">
+              <span class="category-icon">💻</span>
+              <span>Tecnología</span>
+            </button>
+            <button class="category-btn" data-category="business">
+              <span class="category-icon">💼</span>
+              <span>Negocios</span>
+            </button>
+            <button class="category-btn" data-category="sports">
+              <span class="category-icon">⚽</span>
+              <span>Deportes</span>
+            </button>
+            <button class="category-btn" data-category="health">
+              <span class="category-icon">🏥</span>
+              <span>Salud</span>
+            </button>
+            <button class="category-btn" data-category="science">
+              <span class="category-icon">🔬</span>
+              <span>Ciencia</span>
+            </button>
+            <button class="category-btn" data-category="entertainment">
+              <span class="category-icon">🎬</span>
+              <span>Entretenimiento</span>
+            </button>
+          </div>
+          <div class="current-category" id="currentCategory">
+            <span>Categoría actual: <strong>General</strong></span>
+          </div>
+        </div>
+
+        <div id="loading" class="loading">
+          <div class="spinner"></div>
+          <p>Cargando noticias...</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button
+            class="carousel-btn carousel-btn-prev"
+            id="prevBtn"
+            aria-label="Noticia anterior"
+          >
+            &#8249;
+          </button>
+
+          <div class="carousel-container" id="carousel">
+            <div class="carousel-track" id="carouselTrack"></div>
+          </div>
+
+          <button
+            class="carousel-btn carousel-btn-next"
+            id="nextBtn"
+            aria-label="Siguiente noticia"
+          >
+            &#8250;
+          </button>
+
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Noticias. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
